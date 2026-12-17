@@ -1,113 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Cart-Bookora</title>
+    <title>Your Cart | Bookora</title>
+    <meta name="description" content="Your Bookora shopping cart and wishlist.">
+    <meta property="og:title" content="Your Cart | Bookora">
+    <meta property="og:description" content="Your Bookora shopping cart and wishlist.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
-<header>
-        <h1>Bookora</h1>
-         <nav>
-            <a href="index.html">Home</a>
-            <a href="books.html">Books</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="cart.html">Cart</a>
-            <a href="login.html">Login</a>
+
+<body data-page="cart">
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a href="index.html" class="logo">📚 Bookora</a>
+
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html" class="cart-link">🛒 Cart <span class="cart-count" hidden>0</span></a></li>
+                <li><a href="login.html" class="nav-login">Login</a></li>
+            </ul>
         </nav>
     </header>
+
     <main>
-        <section class="cart-section">
-            <h2>Your Shopping Cart</h2>
-            <table class="cart-table">
-                <thead>
-                    <tr>
-                        <th>Book</th>
-                        <th>Title</th>
-                        <th>Price</th>
-                        <th>Quantity</th>
-                        <th>Subtotal</th>
-                        <th>Remove</th>
-                    </tr>
-                    </thead>
-                    <tbody id="cart-items">
-                        <tr>
-                            <td>
-                                <img src="images/books/wings-of-fire.jpg" alt=""width="60">
-                            </td>
-                            <td>
-                                <strong>Wings of Fire</strong><br>
-                                <small>A.P.J Abdul Kalam</small>
-                            </td>
-                            <td>$299</td>
-                            <td> 
-                                <input type="number" value="1" min="1" max="10" class="qty-input">
-                            </td>
-                            <td>$299</td>
-                            <td>
-                                <button class="remove-btn">X</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <img src="images/books/the-alchemist.jpg" alt=""width="60">
-                            </td>
-                            <td>
-                                <strong>The Alchemist</strong><br>
-                                <small>Paulo Coelho</small>
-                            </td>
-                            <td>$349</td>
-                            <td>
-                                <input type="number" value="2" min="1" max="10" class="qty-input">
-                            </td>
-                       
-                        <td>$698</td>
-                        <td>
-                            <button class="remove-btn">X</button>
-                        </td>
-                         </tr>
-                    </tbody>
-                </thead>
-            </table>
+
+        <section class="page-header">
+            <h1>Your Shopping Cart</h1>
+            <p>Review your books before checkout.</p>
         </section>
-        <section class="cart-summary">
 
-<h2>Order Summary</h2>
+        <section class="cart-layout container">
+            <div class="cart-section">
+                <div class="table-wrap">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Title</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                                <th><span class="sr-only">Remove</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-items"></tbody>
+                    </table>
+                </div>
 
-<p>Subtotal : ₹1298</p>
+                <div class="empty-state" id="cart-empty" hidden>
+                    <p class="empty-icon">🛒</p>
+                    <h2>Your cart is empty</h2>
+                    <p>Looks like you haven't added any books yet.</p>
+                    <a href="books.html" class="btn btn-primary">Start Shopping</a>
+                </div>
+            </div>
 
-<p>Shipping : Free</p>
+            <aside class="cart-summary" id="cart-summary">
+                <h2>Order Summary</h2>
+                <dl>
+                    <div><dt>Items</dt><dd id="summary-items">0</dd></div>
+                    <div><dt>Subtotal</dt><dd id="summary-subtotal">₹0</dd></div>
+                    <div><dt>Discount</dt><dd id="summary-discount">−₹0</dd></div>
+                    <div><dt>Shipping</dt><dd id="summary-shipping">Free</dd></div>
+                    <div class="summary-total"><dt>Total</dt><dd id="summary-total">₹0</dd></div>
+                </dl>
+                <p class="shipping-note" id="shipping-note"></p>
 
-<p>Total : ₹1298</p>
+                <form class="coupon-form" id="coupon-form" novalidate>
+                    <label for="coupon" class="sr-only">Coupon code</label>
+                    <input type="text" id="coupon" placeholder="Coupon code (try BOOKORA10)">
+                    <button type="submit" class="btn-secondary">Apply</button>
+                </form>
 
-<button>
+                <button type="button" class="btn-primary checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+                <a href="books.html" class="btn btn-secondary continue-btn">Continue Shopping</a>
+            </aside>
+        </section>
 
-Proceed to Checkout
-<a
-href="books.html"
-class="btn-secondary">
+        <section class="wishlist-section container" id="wishlist-section">
+            <div class="section-title">
+                <h2>♥ Your Wishlist</h2>
+                <p id="wishlist-empty">Tap the heart on any book to save it here.</p>
+            </div>
+            <div class="books-grid" id="wishlist-books"></div>
+        </section>
 
-Continue Shopping
-
-</a>
-
-</button>
-
-</section>
+        <div class="modal" id="order-modal" hidden>
+            <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="order-title">
+                <p class="empty-icon">🎉</p>
+                <h2 id="order-title">Order Placed!</h2>
+                <p id="order-text">Thank you for shopping with Bookora.</p>
+                <a href="books.html" class="btn btn-primary">Keep Reading</a>
+            </div>
+        </div>
     </main>
-    <footer><p>© 2026 Bookora.All Rights Reserved.</p>
-<nav>
-<a href="about.html">
-About
-</a>
-<a href="contact.html">
-Contact
-</a>
-<a href="#">
-Privacy Policy
-</a>
-</nav>
-</footer>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h2>📚 Bookora</h2>
+                <p>Curated books for curious minds. Discover, save and order the books that shape you.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Account</h3>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Create Account</a></li>
+                    <li><a href="cart.html">My Cart</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>hello@bookora.in</p>
+                <p>+91 98765 43210</p>
+                <p>Hyderabad, India</p>
+            </div>
+        </div>
+
+        <p class="copyright">© <span class="year">2026</span> Bookora. All rights reserved. Book covers courtesy of Open Library.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
 </body>
+
 </html>

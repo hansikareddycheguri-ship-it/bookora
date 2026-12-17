@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<rect width="400" height="600" fill="#FFFFFF"/>
+<rect x="0" y="0" width="22" height="600" fill="#2D6A4F" opacity=".18"/>
+<rect x="40" y="40" width="320" height="520" fill="none" stroke="#2D6A4F" stroke-width="2" opacity=".5"/>
+<circle cx="200" cy="420" r="46" fill="none" stroke="#2D6A4F" stroke-width="3" opacity=".6"/>
+<path d="M175 420 L200 395 L225 420 L200 445 Z" fill="#2D6A4F" opacity=".6"/>
+<text x="200" y="176" text-anchor="middle" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#2D6A4F">The Psychology</text><text x="200" y="224" text-anchor="middle" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#2D6A4F">of Money</text>
+<line x1="140" y1="262" x2="260" y2="262" stroke="#2D6A4F" stroke-width="2"/>
+<text x="200" y="520" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="22" letter-spacing="2" fill="#2D6A4F">MORGAN HOUSEL</text>
+</svg>

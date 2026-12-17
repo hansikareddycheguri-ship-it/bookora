@@ -1,171 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Contact Us -Bookora</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Bookora</title>
+    <meta name="description" content="Get in touch with the Bookora team.">
+    <meta property="og:title" content="Contact Us | Bookora">
+    <meta property="og:description" content="Get in touch with the Bookora team.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
-    <header >
-        <h1>Bookora</h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="books.html">Books</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="cart.html">Cart</a>
-            <a href="login.html">Login</a>
+
+<body data-page="contact">
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a href="index.html" class="logo">📚 Bookora</a>
+
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html" class="cart-link">🛒 Cart <span class="cart-count" hidden>0</span></a></li>
+                <li><a href="login.html" class="nav-login">Login</a></li>
+            </ul>
         </nav>
     </header>
+
     <main>
-        <main>
 
-<section class="page-header">
-
-    <h1>Contact Us</h1>
-
-    <p>
-        We'd love to hear from you.
-    </p>
-
-</section>
-
-<section class="contact-container">
-
-<div class="contact-form-container">
-
-<h2>Send us a Message</h2>
-
-<form class="contact-form">
-
-<div class="form-group">
-
-<label for="name">Full Name</label>
-
-<input
-type="text"
-id="name"
-name="name"
-required>
-
-</div>
-
-<div class="form-group">
-
-<label for="email">Email</label>
-
-<input
-type="email"
-id="email"
-name="email"
-required>
-
-</div>
-
-<div class="form-group">
-
-<label for="subject">Subject</label>
-
-<select id="subject">
-
-<option>General Inquiry</option>
-
-<option>Order Issue</option>
-
-<option>Book Suggestion</option>
-
-<option>Partnership</option>
-
-</select>
-
-</div>
-
-<div class="form-group">
-
-<label for="message">
-
-Message
-
-</label>
-
-<textarea
-
-id="message"
-
-rows="6"
-
-placeholder="Write your message here..."
-
-required>
-
-</textarea>
-
-</div>
-
-<button
-type="submit"
-class="btn-primary">
-
-Send Message
-
-</button>
-
-</form>
-
-</div>
-
-
-
-<div class="contact-info">
-
-<h2>
-
-Get in Touch
-
-</h2>
-
-<p>
-
-📧 hello@bookora.in
-
-</p>
-
-<p>
-
-📞 +91 98765 43210
-
-</p>
-
-<p>
-
-📍 IIT Hyderabad,
-Telangana,
-India
-
-</p>
-
-<h3>
-
-Business Hours
-
-</h3>
-
-<p>
-
-Monday – Saturday
-
-9:00 AM – 7:00 PM
-
-</p>
-
-</div>
-
-</section>
-
-</main>
+        <section class="page-header">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you.</p>
+        </section>
+
+        <section class="contact-container container">
+            <div class="contact-form-container">
+                <h2>Send us a Message</h2>
+
+                <form class="contact-form" id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                        <small class="error-msg"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                        <small class="error-msg"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject">
+                            <option>General Inquiry</option>
+                            <option>Order Issue</option>
+                            <option>Book Suggestion</option>
+                            <option>Partnership</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+                        <small class="error-msg"></small>
+                        <small class="char-count" id="char-count">0 / 500</small>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Send Message</button>
+                    <p class="form-success" id="contact-success" hidden>✅ Thanks! Your message has been sent. We'll reply within 24 hours.</p>
+                </form>
+            </div>
+
+            <aside class="contact-info">
+                <h2>Get in Touch</h2>
+                <p>📧 hello@bookora.in</p>
+                <p>📞 +91 98765 43210</p>
+                <p>📍 IIT Hyderabad, Telangana, India</p>
+
+                <h3>Business Hours</h3>
+                <p>Monday – Saturday<br>9:00 AM – 7:00 PM</p>
+
+                <h3>FAQs</h3>
+                <details>
+                    <summary>How long does delivery take?</summary>
+                    <p>Most orders arrive within 3–5 working days.</p>
+                </details>
+                <details>
+                    <summary>Can I return a book?</summary>
+                    <p>Yes — unused books can be returned within 7 days.</p>
+                </details>
+                <details>
+                    <summary>Is shipping free?</summary>
+                    <p>Shipping is free on orders above ₹499.</p>
+                </details>
+            </aside>
+        </section>
     </main>
+
+    <!-- ================= FOOTER ================= -->
     <footer>
-        <p>&copy, 2026 Bookora .All rights reserved.</p>
+        <div class="container footer-content">
+            <div>
+                <h2>📚 Bookora</h2>
+                <p>Curated books for curious minds. Discover, save and order the books that shape you.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Account</h3>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Create Account</a></li>
+                    <li><a href="cart.html">My Cart</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>hello@bookora.in</p>
+                <p>+91 98765 43210</p>
+                <p>Hyderabad, India</p>
+            </div>
+        </div>
+
+        <p class="copyright">© <span class="year">2026</span> Bookora. All rights reserved. Book covers courtesy of Open Library.</p>
     </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/contact.js"></script>
 </body>
+
 </html>

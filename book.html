@@ -1,153 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wings of Fire-Bookora</title>
+    <title>Book Details | Bookora</title>
+    <meta name="description" content="Book details, reviews and related titles on Bookora.">
+    <meta property="og:title" content="Book Details | Bookora">
+    <meta property="og:description" content="Book details, reviews and related titles on Bookora.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/books.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
-    <header>
-        <h1>Bookora</h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="books.html">Books</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="cart.html">Cart</a>
-            <a href="login.html">Login</a>
+
+<body data-page="book">
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a href="index.html" class="logo">📚 Bookora</a>
+
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html" class="cart-link">🛒 Cart <span class="cart-count" hidden>0</span></a></li>
+                <li><a href="login.html" class="nav-login">Login</a></li>
+            </ul>
         </nav>
     </header>
+
     <main>
-        <!-- Breadcrumb navigation using a list-->
-         <nav class="breadcrumb">
+
+        <nav class="breadcrumb container" aria-label="Breadcrumb">
             <ol>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="books.html">Books</a></li>
-                <li>Wings of Fire</li>
+                <li aria-current="page" id="crumb-title">Book</li>
             </ol>
-         </nav>
-         <article class="book-detail">
-            <div class="book-image">
-                <img src="images/books/wings-of-fire.jpg" alt="Wings of Fire book cover">
+        </nav>
+
+        <article class="book-detail container" id="book-detail">
+            <p>Loading book…</p>
+        </article>
+
+        <section class="reviews container">
+            <h2>Customer Reviews</h2>
+            <div id="reviews-list"></div>
+        </section>
+
+        <section class="related-books container">
+            <div class="section-title">
+                <h2>You May Also Like</h2>
             </div>
-            <div class="book-info">
-                <h2>Wings of Fire</h2>
-                <p class="author">by <strong>A.P.J Abdul Kalam<strong></strong></p>
-                <div class="rating">
-                    ****4.8 out of 5 (2.341 reviews)
-                </div>
-                <p class="price">$299<small><s>$499</s>(40% off)</small></p>
-                <p class="description">
-                    Wings of Fire is the autobiography of A.P.J Abdul Kalam,India's 11th president and a renowned aerospace scientist . The book traces his journey from a small town in Tamil Nadu to becoming one of India's most beloved figures.
-
-                </p>
-                <!-- Book details using a description list-->
-                 <h3>Book  Details</h3>
-                 <dl class="book-details">
-                    <dt>Publisher:</dt>
-                    <dd>Universities Press</dd>
-                    <dt>Language:</dt>
-                    <dd>English</dd>
-                    <dt>Pages:</dt>
-                <dd>180</dd>
-                <dt>ISBN:</dt>
-                <dd>9788173711466</dd>
-                <dt>Format:</dt>
-                <dd>Paperback</dd>
-                 </dl>
-            <!--Quantity and add to cart-->
-            <div class="purchase-actions">
-                <label for="quantity">Quantity:</label>
-                <input type="number" id="quantity" value="1" min="1" max="10">
-                <button class="btn-primary">Add to Cart</button>
-                <button class="btn-secondary">Buy Now</button>
-                </div>
-            </div>
-         </article>
-         <!--Reviews sectiion-->
-         <section class="reviews">
-            <h3>Customer Reviews</h3>
-            <article class="review">
-                <h4>Inspirational and motivating</h4>
-                <p class="reviewer">By <strong>Rahul S.</strong>| *****|15 Mar 2025</p>
-                <p>this book changed my perspective on hard word and dedication.Kalam's journey from humble beginnings is truly inspirational.</p>
-            </article>
-            <article class="review">
-                <h4>A must-read for every Indian</h4>
-                <p class="reviewer">By <strong>Priya M.</strong>|*****|2 April 2025</p>
-                <p>Couldn't put it down.Beautifully written and deeply moving.Recommended to everyone.</p>
-            </article>
-         </section>
-         <section class="related-books">
-
-<h2>
-
-Related Books
-
-</h2>
-
-<div class="books-grid">
-
-<article class="book-card">
-
-<img src="images/books/atomic-habits.jpg">
-
-<h3>
-
-Atomic Habits
-
-</h3>
-
-<p>
-
-₹499
-
-</p>
-
-</article>
-
-<article class="book-card">
-
-<img src="images/books/deep-work.jpg">
-
-<h3>
-
-Deep Work
-
-</h3>
-
-<p>
-
-₹579
-
-</p>
-
-</article>
-
-<article class="book-card">
-
-<img src="images/books/the-alchemist.jpg">
-
-<h3>
-
-The Alchemist
-
-</h3>
-
-<p>
-
-₹349
-
-</p>
-
-</article>
-
-</div>
-
-</section>
+            <div class="books-grid" id="related-books"></div>
+        </section>
     </main>
+
+    <!-- ================= FOOTER ================= -->
     <footer>
-        <p>&copy; 2026 Bookora.All rights reserved.</p>
+        <div class="container footer-content">
+            <div>
+                <h2>📚 Bookora</h2>
+                <p>Curated books for curious minds. Discover, save and order the books that shape you.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Account</h3>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Create Account</a></li>
+                    <li><a href="cart.html">My Cart</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>hello@bookora.in</p>
+                <p>+91 98765 43210</p>
+                <p>Hyderabad, India</p>
+            </div>
+        </div>
+
+        <p class="copyright">© <span class="year">2026</span> Bookora. All rights reserved. Book covers courtesy of Open Library.</p>
     </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/books.js"></script>
 </body>
+
 </html>

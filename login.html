@@ -1,111 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login-Bookora</title>
+    <title>Login | Bookora</title>
+    <meta name="description" content="Login to your Bookora account.">
+    <meta property="og:title" content="Login | Bookora">
+    <meta property="og:description" content="Login to your Bookora account.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
-    <header>
-        <h1>Bookora</h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="books.html">Books</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="cart.html">Cart</a>
-            <a href="login.html">Login</a>
+
+<body data-page="login">
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a href="index.html" class="logo">📚 Bookora</a>
+
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html" class="cart-link">🛒 Cart <span class="cart-count" hidden>0</span></a></li>
+                <li><a href="login.html" class="nav-login">Login</a></li>
+            </ul>
         </nav>
-        </header>
-        <main>
-            <section class="form-section">
-                <h2>Welcome Back!</h2>
-                <p>Login to your Bookora account</p>
-               <form class="login-form">
+    </header>
 
-<div class="form-group">
+    <main>
 
-<label for="email">
+        <section class="form-section">
+            <h1>Welcome Back!</h1>
+            <p class="form-subtitle">Login to your Bookora account</p>
 
-Email Address
+            <form class="login-form auth-form" id="login-form" novalidate>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+                    <small class="error-msg"></small>
+                </div>
 
-</label>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" required>
+                        <button type="button" class="toggle-password" aria-label="Show password">👁</button>
+                    </div>
+                    <small class="error-msg"></small>
+                </div>
 
-<input
-type="email"
-id="email"
-placeholder="you@example.com"
-required>
+                <div class="form-row">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
 
-</div>
+                <button type="submit" class="btn-primary">Login</button>
 
-<div class="form-group">
+                <p class="form-link">Don't have an account? <a href="signup.html">Create one</a></p>
+            </form>
+        </section>
+    </main>
 
-<label for="password">
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h2>📚 Bookora</h2>
+                <p>Curated books for curious minds. Discover, save and order the books that shape you.</p>
+            </div>
 
-Password
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
 
-</label>
+            <div>
+                <h3>Account</h3>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Create Account</a></li>
+                    <li><a href="cart.html">My Cart</a></li>
+                </ul>
+            </div>
 
-<input
-type="password"
-id="password"
-placeholder="Enter password"
-required>
+            <div>
+                <h3>Contact</h3>
+                <p>hello@bookora.in</p>
+                <p>+91 98765 43210</p>
+                <p>Hyderabad, India</p>
+            </div>
+        </div>
 
-</div>
+        <p class="copyright">© <span class="year">2026</span> Bookora. All rights reserved. Book covers courtesy of Open Library.</p>
+    </footer>
 
-<div class="form-group checkbox-group">
-
-<input
-type="checkbox"
-id="remember">
-
-<label for="remember">
-
-Remember Me
-
-</label>
-
-</div>
-
-<button
-type="submit"
-class="btn-primary">
-
-Login
-
-</button>
-
-<p>
-
-<a href="#">
-
-Forgot Password?
-
-</a>
-
-</p>
-
-<p>
-
-Don't have an account?
-
-<a href="signup.html">
-
-Create One
-
-</a>
-
-</p>
-
-</form>
-            </section>
-            
-        </main>
-        <footer>
-            <p>&copy , 2026 Bookora.All rights reserved.</p>
-        </footer>
-    
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
 </body>
+
 </html>

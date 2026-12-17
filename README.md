@@ -49,9 +49,24 @@ Bookora
 ├── contact.html
 │
 ├── css/
+│   ├── style.css       (design system, header, cards, footer)
+│   ├── home.css        (home + about sections)
+│   ├── books.css       (catalogue + book detail)
+│   ├── cart.css        (cart, summary, order modal)
+│   ├── forms.css       (login, signup, contact)
+│   └── responsive.css  (tablet + mobile breakpoints)
 ├── js/
+│   ├── data.js         (18 books + categories)
+│   ├── main.js         (cart/wishlist storage, cards, navbar, toast)
+│   ├── search.js       (search, filter, sort helpers)
+│   ├── books.js        (catalogue page + single book page)
+│   ├── cart.js         (cart page, coupons, checkout)
+│   ├── auth.js         (login + signup validation)
+│   └── contact.js      (contact form validation)
 ├── images/
-├── assets/
+│   ├── books/          (fallback covers, used if a real cover can't load)
+│   ├── hero/
+│   └── team/
 ├── docs/
 │
 ├── README.md
@@ -82,11 +97,27 @@ This project focuses on learning and implementing:
 
 ---
 
-## 🚀 Project Status
+## 🚀 Running Locally
 
-🚧 Currently Under Development
+The pages use JavaScript to render books, so open them through a local server rather than double-clicking the HTML file:
 
-This project is being built phase-by-phase while learning modern frontend development.
+```bash
+python -m http.server 5500
+```
+
+Then visit http://localhost:5500. (VS Code's **Live Server** extension works too.)
+
+Book covers are loaded from the [Open Library Covers API](https://openlibrary.org/dev/docs/api/covers) by ISBN.
+If a cover can't be loaded (for example when offline), a matching cover from `images/books/` is shown instead.
+
+Try the coupon codes **BOOKORA10** and **READMORE20** on the cart page.
+
+---
+
+## ✅ Project Status
+
+Complete: all pages, styling, responsive layout and JavaScript features are done.
+Login/signup are front-end only (no server), so passwords are validated but never stored.
 
 ---
 

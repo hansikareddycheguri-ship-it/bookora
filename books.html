@@ -1,111 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Books-Bookora</title>
+    <title>All Books | Bookora</title>
+    <meta name="description" content="Browse, search and filter the full Bookora collection.">
+    <meta property="og:title" content="All Books | Bookora">
+    <meta property="og:description" content="Browse, search and filter the full Bookora collection.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/books.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
-    <header>
-        <h1>BookHive</h1>
-         <nav>
-            <a href="index.html">Home</a>
-            <a href="books.html">Books</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="cart.html">Cart</a>
-            <a href="login.html">Login</a>
+
+<body data-page="books">
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a href="index.html" class="logo">📚 Bookora</a>
+
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html" class="cart-link">🛒 Cart <span class="cart-count" hidden>0</span></a></li>
+                <li><a href="login.html" class="nav-login">Login</a></li>
+            </ul>
         </nav>
     </header>
+
     <main>
+
         <section class="page-header">
-            <h2>All Books</h2>
-            <p>Browse our complete collection of 2,000+ books</p>
+            <h1>All Books</h1>
+            <p>Browse our complete collection — search, filter and sort to find your next read.</p>
         </section>
-        <section class="filters">
-            <div class="search-box">
-                <input 
-                type="search"
-                id="search-input"
-                placeholder="Search books, authors , or genres..."
-                >
-                <button type="button">Search</button>
-            </div>
-            <div class="filter-controls">
-                <label for="category-filter">Category</label>
-                <select id="category-filter">
-               <option value="all">All Categories</option>
-               <option value="fiction">Fiction</option>
-               <option value="education">Education</option>
-               <option value="biography">Biographies</option>
-               <option value="business">Business</option>
-                </select>
-            </div>
-        </section>
-        <section class="categories-quick">
-            <h3>Popular Categories</h3>
-            <ul class="category-list">
-                <li><a href="#programming">Fiction</a></li>
-                <li><a href="#finance">Non-Fiction</a></li>
-                 <li><a href="#selfgrowth">Biographies</a></li>
-                  <li><a href="#science">Business</a></li>
-                   <li><a href="#fantasy">Children</a></li>
-                    <li><a href="#history">Comics</a></li>
+
+        <section class="catalog container">
+            <form class="filters" id="filters" role="search" onsubmit="return false">
+                <div class="search-box">
+                    <label for="search-input" class="sr-only">Search books</label>
+                    <input type="search" id="search-input" placeholder="Search books, authors or genres..." autocomplete="off">
+                </div>
+
+                <div class="filter-controls">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="programming">Programming</option>
+                        <option value="finance">Finance</option>
+                        <option value="self-growth">Self Growth</option>
+                        <option value="fiction">Fiction</option>
+                        <option value="fantasy">Fantasy</option>
+                        <option value="science">Science</option>
+                        <option value="biography">Biography</option>
+                    </select>
+                </div>
+
+                <div class="sort-books">
+                    <label for="sort">Sort by</label>
+                    <select id="sort">
+                        <option value="popular">Popularity</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="newest">Newest</option>
+                        <option value="title">Title A–Z</option>
+                    </select>
+                </div>
+            </form>
+
+            <ul class="category-list" aria-label="Quick categories">
+                <li><button type="button" class="chip" data-category="all">All</button></li>
+                <li><button type="button" class="chip" data-category="programming">💻 Programming</button></li>
+                <li><button type="button" class="chip" data-category="finance">💰 Finance</button></li>
+                <li><button type="button" class="chip" data-category="self-growth">🧠 Self Growth</button></li>
+                <li><button type="button" class="chip" data-category="fiction">📖 Fiction</button></li>
+                <li><button type="button" class="chip" data-category="fantasy">🏰 Fantasy</button></li>
+                <li><button type="button" class="chip" data-category="science">🔬 Science</button></li>
+                <li><button type="button" class="chip" data-category="biography">👤 Biography</button></li>
             </ul>
+
+            <p class="results-count" id="results-count" aria-live="polite"></p>
+
+            <div class="books-grid" id="books-container"></div>
+
+            <div class="empty-state" id="no-results" hidden>
+                <p>😕 No books match your search.</p>
+                <button type="button" class="btn-secondary" id="clear-filters">Clear filters</button>
+            </div>
         </section>
-         <div class="sort-books">
-
-<label for="sort">Sort By</label>
-
-<select id="sort">
-
-<option>Popularity</option>
-
-<option>Price: Low to High</option>
-
-<option>Price: High to Low</option>
-
-<option>Highest Rated</option>
-
-<option>Newest</option>
-
-</select>
-
-</div>
-        <p>Showing 12 books</p>
-        <section class="books-grid" id="books-container">
-            <article class="book-card">
-                <img src="images/books/wings-of-fire.jpg" alt="Wings of Fire" loading="lazy">
-                <h3>Wings of Fire</h3>
-                <p class="author">A.P.J Abdul Kalam</p>
-                <p class="rating">4.8 (2,341 reviews )</p>
-                <p class="price">$299</p>
-                <button class="add-to-cart"data-id="1">Add to Cart</button>
-            </article>
-            <article class="book-card">
-                <img src="images/books/the-alchemist.jpg" alt="The Alchemist"
-                loading="lazy">
-                <h3>The Alchemist</h3>
-                <p class="author">Paulo Coelho</p>
-                <p class="rating">4.7(5,012 reviews)</p>
-                <p class="price">$349</p>
-                <button class="add-to-cart" data-id="2">Add to Cart</button>
-            </article>
-            <article class="book-card">
-                <img src="images/books/atomic-habits.jpg" alt="Atomic Habits"
-                loading="lazy">
-                <h3>Atomic Habits</h3>
-                <p class="author">James Clear</p>
-                <p class="rating">4.9(8,420 reviews)</p>
-                <p class="price">$499</p>
-                <button class="add-to-cart" data-id="3">Add to Cart</button>
-            </article>
-            <!-- Add 9 to 12 more books cards following the same pattern-->
-        </section>
-       
     </main>
+
+    <!-- ================= FOOTER ================= -->
     <footer>
-        <p>&copy,  2026 Bookora.All rights reserved.</p>
+        <div class="container footer-content">
+            <div>
+                <h2>📚 Bookora</h2>
+                <p>Curated books for curious minds. Discover, save and order the books that shape you.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Account</h3>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Create Account</a></li>
+                    <li><a href="cart.html">My Cart</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>hello@bookora.in</p>
+                <p>+91 98765 43210</p>
+                <p>Hyderabad, India</p>
+            </div>
+        </div>
+
+        <p class="copyright">© <span class="year">2026</span> Bookora. All rights reserved. Book covers courtesy of Open Library.</p>
     </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/books.js"></script>
 </body>
+
 </html>

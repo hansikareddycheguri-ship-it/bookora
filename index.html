@@ -2,625 +2,260 @@
 <html lang="en">
 
 <head>
-    <!-- Basic Meta Tags -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- SEO -->
     <title>Bookora | Curated Books for Curious Minds</title>
+    <meta name="description" content="Discover carefully curated books across programming, finance, self-growth, fiction and more with Bookora.">
+    <meta property="og:title" content="Bookora | Curated Books for Curious Minds">
+    <meta property="og:description" content="Discover carefully curated books across programming, finance, self-growth, fiction and more with Bookora.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
-    <meta name="description"
-        content="Discover carefully curated books across programming, finance, self-growth, fiction and more with Bookora.">
-
-    <meta name="keywords"
-        content="books, online bookstore, programming books, fiction, finance books, Bookora">
-
-    <!-- Open Graph -->
-    <meta property="og:title"
-        content="Bookora | Curated Books for Curious Minds">
-
-    <meta property="og:description"
-        content="Discover your next favorite book with Bookora.">
-
-    <meta property="og:image"
-        content="images/og-banner.jpg">
-
-    <meta property="og:type"
-        content="website">
-
-    <!-- Favicon -->
-    <link rel="icon" href="images/favicon.ico">
-
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <link rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-
-    <!-- CSS Files -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/responsive.css">
-
 </head>
 
-<body>
+<body data-page="home">
 
-    <!-- ===========================
-            HEADER
-    ============================ -->
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a href="index.html" class="logo">📚 Bookora</a>
 
-    <header>
-
-        <nav class="navbar">
-
-            <div class="logo">
-
-                <a href="index.html">
-                    📚 <span>Bookora</span>
-                </a>
-
-            </div>
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
 
             <ul class="nav-links">
-
-                <li>
-                    <a href="index.html">Home</a>
-                </li>
-
-                <li>
-                    <a href="books.html">Books</a>
-                </li>
-
-                <li>
-                    <a href="about.html">About</a>
-                </li>
-
-                <li>
-                    <a href="contact.html">Contact</a>
-                </li>
-
-                <li>
-                    <a href="cart.html">Cart</a>
-                </li>
-
-                <li>
-                    <a href="login.html">Login</a>
-                </li>
-
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html" class="cart-link">🛒 Cart <span class="cart-count" hidden>0</span></a></li>
+                <li><a href="login.html" class="nav-login">Login</a></li>
             </ul>
-
         </nav>
-
     </header>
-
-    <!-- ===========================
-              MAIN
-    ============================ -->
 
     <main>
 
-        <!-- Hero Section -->
-
-        <section class="hero">
-
+        <!-- ================= HERO ================= -->
+        <section class="hero container">
             <div class="hero-content">
-
-                <h1>
-
-                    Curated Books
-                    <br>
-                    for Curious Minds.
-
-                </h1>
-
-                <p>
-
-                    Discover bestselling books across programming,
-                    finance, self-growth, fiction and more.
-                    Every title is carefully selected to help
-                    you learn, grow and enjoy reading.
-
-                </p>
+                <span class="eyebrow">New arrivals every week</span>
+                <h1>Curated Books <br>for <em>Curious</em> Minds.</h1>
+                <p>Discover bestselling books across programming, finance, self-growth, fiction and more.
+                    Every title is carefully selected to help you learn, grow and enjoy reading.</p>
 
                 <div class="hero-buttons">
-
-                    <a href="books.html"
-                        class="btn btn-primary">
-
-                        Explore Collection
-
-                    </a>
-
-                    <a href="#categories"
-                        class="btn btn-secondary">
-
-                        Browse Categories
-
-                    </a>
-
+                    <a href="books.html" class="btn btn-primary">Explore Collection</a>
+                    <a href="#categories" class="btn btn-secondary">Browse Categories</a>
                 </div>
 
+                <ul class="hero-stats">
+                    <li><strong>10k+</strong><span>Books</span></li>
+                    <li><strong>5k+</strong><span>Happy readers</span></li>
+                    <li><strong>4.8★</strong><span>Average rating</span></li>
+                </ul>
             </div>
 
             <div class="hero-image">
-
-                <img
-                    src="images/hero/hero-books.png"
-                    alt="Stack of books">
-
+                <img src="images/hero/hero-books.svg" alt="Illustration of a stack of books with an open book on top">
             </div>
-
         </section>
-                <!-- =========================================
-                    FEATURED BOOKS
-        ========================================== -->
 
-        <section class="featured-books">
-
+        <!-- ================= FEATURED ================= -->
+        <section class="featured-books container">
             <div class="section-title">
-
                 <h2>Featured Collection</h2>
-
-                <p>
-                    Discover our most loved books across every genre.
-                </p>
-
+                <p>Discover our most loved books across every genre.</p>
             </div>
 
-            <div class="books-grid">
-
-                <article class="book-card">
-
-                    <img src="images/books/atomic-habits.jpg"
-                        alt="Atomic Habits Book Cover">
-
-                    <h3>Atomic Habits</h3>
-
-                    <p class="author">
-                        James Clear
-                    </p>
-
-                    <p class="price">
-                        ₹499
-                    </p>
-
-                    <button class="btn-primary">
-                        Add to Cart
-                    </button>
-
-                </article>
-
-                <article class="book-card">
-
-                    <img src="images/books/the-alchemist.jpg"
-                        alt="The Alchemist Book Cover">
-
-                    <h3>The Alchemist</h3>
-
-                    <p class="author">
-                        Paulo Coelho
-                    </p>
-
-                    <p class="price">
-                        ₹349
-                    </p>
-
-                    <button class="btn-primary">
-                        Add to Cart
-                    </button>
-
-                </article>
-
-                <article class="book-card">
-
-                    <img src="images/books/deep-work.jpg"
-                        alt="Deep Work Book Cover">
-
-                    <h3>Deep Work</h3>
-
-                    <p class="author">
-                        Cal Newport
-                    </p>
-
-                    <p class="price">
-                        ₹579
-                    </p>
-
-                    <button class="btn-primary">
-                        Add to Cart
-                    </button>
-
-                </article>
-
-                <article class="book-card">
-
-                    <img src="images/books/sapiens.jpg"
-                        alt="Sapiens Book Cover">
-
-                    <h3>Sapiens</h3>
-
-                    <p class="author">
-                        Yuval Noah Harari
-                    </p>
-
-                    <p class="price">
-                        ₹599
-                    </p>
-
-                    <button class="btn-primary">
-                        Add to Cart
-                    </button>
-
-                </article>
-
-            </div>
-
+            <div class="books-grid" id="featured-books"></div>
         </section>
 
+        <!-- ================= CATEGORIES ================= -->
+        <section class="categories" id="categories">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Browse by Category</h2>
+                    <p>Find books that match your interests.</p>
+                </div>
 
-        <!-- =========================================
-                    CATEGORIES
-        ========================================== -->
+                <div class="category-grid">
+                <a class="category-card" href="books.html?category=programming">
+                    <span class="category-icon">💻</span>
+                    <h3>Programming</h3>
+                    <p>DSA, web development, clean code and software craftsmanship.</p>
+                    <span class="category-count" data-category-count="programming"></span>
+                </a>
+                <a class="category-card" href="books.html?category=finance">
+                    <span class="category-icon">💰</span>
+                    <h3>Finance</h3>
+                    <p>Investing, wealth building and personal finance.</p>
+                    <span class="category-count" data-category-count="finance"></span>
+                </a>
+                <a class="category-card" href="books.html?category=self-growth">
+                    <span class="category-icon">🧠</span>
+                    <h3>Self Growth</h3>
+                    <p>Productivity, habits, motivation and mindset.</p>
+                    <span class="category-count" data-category-count="self-growth"></span>
+                </a>
+                <a class="category-card" href="books.html?category=fiction">
+                    <span class="category-icon">📖</span>
+                    <h3>Fiction</h3>
+                    <p>Stories, novels, literature and classics.</p>
+                    <span class="category-count" data-category-count="fiction"></span>
+                </a>
+                <a class="category-card" href="books.html?category=fantasy">
+                    <span class="category-icon">🏰</span>
+                    <h3>Fantasy</h3>
+                    <p>Magic, adventure, epic worlds and myths.</p>
+                    <span class="category-count" data-category-count="fantasy"></span>
+                </a>
+                <a class="category-card" href="books.html?category=science">
+                    <span class="category-icon">🔬</span>
+                    <h3>Science</h3>
+                    <p>Physics, space, history of humankind and more.</p>
+                    <span class="category-count" data-category-count="science"></span>
+                </a>
+                </div>
+            </div>
+        </section>
 
-        <section
-            class="categories"
-            id="categories">
-
+        <!-- ================= BESTSELLERS ================= -->
+        <section class="bestsellers container">
             <div class="section-title">
-
-                <h2>Browse by Category</h2>
-
-                <p>
-
-                    Find books that match your interests.
-
-                </p>
-
+                <h2>Bestsellers</h2>
+                <p>The books our readers can't stop talking about.</p>
             </div>
 
-            <div class="category-grid">
+            <div class="books-grid" id="bestseller-books"></div>
 
-                <div class="category-card">
-
-                    <h3>💻 Programming</h3>
-
-                    <p>
-
-                        Programming, DSA, Web Development,
-                        AI and Software Engineering.
-
-                    </p>
-
-                </div>
-
-                <div class="category-card">
-
-                    <h3>💰 Finance</h3>
-
-                    <p>
-
-                        Investing,
-                        Wealth Building,
-                        Personal Finance.
-
-                    </p>
-
-                </div>
-
-                <div class="category-card">
-
-                    <h3>🧠 Self Growth</h3>
-
-                    <p>
-
-                        Productivity,
-                        Habits,
-                        Motivation,
-                        Mindset.
-
-                    </p>
-
-                </div>
-
-                <div class="category-card">
-
-                    <h3>📖 Fiction</h3>
-
-                    <p>
-
-                        Stories,
-                        Novels,
-                        Literature
-                        and Classics.
-
-                    </p>
-
-                </div>
-
-                <div class="category-card">
-
-                    <h3>🏰 Fantasy</h3>
-
-                    <p>
-
-                        Magic,
-                        Adventure,
-                        Epic Worlds
-                        and Myths.
-
-                    </p>
-
-                </div>
-
-                <div class="category-card">
-
-                    <h3>🔬 Science</h3>
-
-                    <p>
-
-                        Physics,
-                        Biology,
-                        Space,
-                        Technology.
-
-                    </p>
-
-                </div>
-
+            <div class="text-center mt-5">
+                <a href="books.html" class="btn btn-secondary">View All Books →</a>
             </div>
-
         </section>
 
-
-        <!-- =========================================
-                WHY BOOKORA
-        ========================================== -->
-
+        <!-- ================= WHY BOOKORA ================= -->
         <section class="why-bookora">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Readers Love Bookora</h2>
+                    <p>More than just an online bookstore.</p>
+                </div>
 
-            <div class="section-title">
-
-                <h2>
-
-                    Why Readers Love Bookora
-
-                </h2>
-
-                <p>
-
-                    More than just an online bookstore.
-
-                </p>
-
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <span class="feature-icon">📚</span>
+                        <h3>Curated Collection</h3>
+                        <p>Every title is carefully selected for quality and impact.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon">🚚</span>
+                        <h3>Fast Delivery</h3>
+                        <p>Quick shipping across India. Free on orders above ₹499.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon">⭐</span>
+                        <h3>Trusted by Readers</h3>
+                        <p>Thousands of happy readers choose Bookora every month.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon">💳</span>
+                        <h3>Secure Payments</h3>
+                        <p>Safe and reliable checkout experience.</p>
+                    </article>
+                </div>
             </div>
-
-            <div class="features-grid">
-
-                <article class="feature-card">
-
-                    <h3>📚 Curated Collection</h3>
-
-                    <p>
-
-                        Every title is carefully selected
-                        for quality and impact.
-
-                    </p>
-
-                </article>
-
-                <article class="feature-card">
-
-                    <h3>🚚 Fast Delivery</h3>
-
-                    <p>
-
-                        Quick shipping across India.
-
-                    </p>
-
-                </article>
-
-                <article class="feature-card">
-
-                    <h3>⭐ Trusted by Readers</h3>
-
-                    <p>
-
-                        Thousands of happy readers
-                        choose Bookora every month.
-
-                    </p>
-
-                </article>
-
-                <article class="feature-card">
-
-                    <h3>💳 Secure Payments</h3>
-
-                    <p>
-
-                        Safe and reliable checkout
-                        experience.
-
-                    </p>
-
-                </article>
-
-            </div>
-
         </section>
-                <!-- ===============================
-              TESTIMONIALS
-        ================================ -->
 
-        <section class="testimonials">
-
+        <!-- ================= TESTIMONIALS ================= -->
+        <section class="testimonials container">
             <div class="section-title">
                 <h2>What Our Readers Say</h2>
                 <p>Thousands of readers trust Bookora.</p>
             </div>
 
             <div class="testimonial-grid">
-
                 <article class="testimonial-card">
-                    <p>
-                        "Bookora helped me discover amazing programming books.
-                        The recommendations are fantastic!"
-                    </p>
-
+                    <p class="stars">★★★★★</p>
+                    <p>"Bookora helped me discover amazing programming books. The recommendations are fantastic!"</p>
                     <h4>— Rahul Sharma</h4>
                 </article>
-
                 <article class="testimonial-card">
-                    <p>
-                        "Clean interface, fast delivery and an excellent
-                        collection of books."
-                    </p>
-
+                    <p class="stars">★★★★★</p>
+                    <p>"Clean interface, fast delivery and an excellent collection of books."</p>
                     <h4>— Priya Verma</h4>
                 </article>
-
                 <article class="testimonial-card">
-                    <p>
-                        "One of the best online bookstores I've used.
-                        Highly recommended!"
-                    </p>
-
+                    <p class="stars">★★★★☆</p>
+                    <p>"One of the best online bookstores I've used. Highly recommended!"</p>
                     <h4>— Arjun Patel</h4>
                 </article>
-
             </div>
-
         </section>
 
-
-        <!-- ===============================
-                NEWSLETTER
-        ================================ -->
-
+        <!-- ================= NEWSLETTER ================= -->
         <section class="newsletter">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Stay Updated</h2>
+                    <p>Subscribe to receive new arrivals, exclusive offers and reading recommendations.</p>
+                </div>
 
-            <div class="section-title">
-
-                <h2>
-                    Stay Updated
-                </h2>
-
-                <p>
-
-                    Subscribe to receive new arrivals,
-                    exclusive offers and reading recommendations.
-
-                </p>
-
+                <form class="newsletter-form" novalidate>
+                    <label for="newsletter-email" class="sr-only">Email address</label>
+                    <input type="email" id="newsletter-email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
             </div>
-
-            <form class="newsletter-form">
-
-                <input
-                    type="email"
-                    placeholder="Enter your email"
-                    required>
-
-                <button type="submit">
-
-                    Subscribe
-
-                </button>
-
-            </form>
-
         </section>
-
     </main>
 
-
-    <!-- ===============================
-                FOOTER
-    ================================ -->
-
+    <!-- ================= FOOTER ================= -->
     <footer>
-
-        <div class="footer-content">
-
-            <div class="footer-logo">
-
+        <div class="container footer-content">
+            <div>
                 <h2>📚 Bookora</h2>
-
-                <p>
-
-                    Curated books for curious minds.
-
-                </p>
-
+                <p>Curated books for curious minds. Discover, save and order the books that shape you.</p>
             </div>
 
-            <div class="footer-links">
-
+            <div>
                 <h3>Quick Links</h3>
-
                 <ul>
-
-                    <li>
-                        <a href="index.html">Home</a>
-                    </li>
-
-                    <li>
-                        <a href="books.html">Books</a>
-                    </li>
-
-                    <li>
-                        <a href="about.html">About</a>
-                    </li>
-
-                    <li>
-                        <a href="contact.html">Contact</a>
-                    </li>
-
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
-
             </div>
 
-            <div class="footer-support">
-
-                <h3>Support</h3>
-
+            <div>
+                <h3>Account</h3>
                 <ul>
-
-                    <li>
-                        <a href="#">Privacy Policy</a>
-                    </li>
-
-                    <li>
-                        <a href="#">Terms & Conditions</a>
-                    </li>
-
-                    <li>
-                        <a href="#">FAQ</a>
-                    </li>
-
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Create Account</a></li>
+                    <li><a href="cart.html">My Cart</a></li>
                 </ul>
-
             </div>
 
+            <div>
+                <h3>Contact</h3>
+                <p>hello@bookora.in</p>
+                <p>+91 98765 43210</p>
+                <p>Hyderabad, India</p>
+            </div>
         </div>
 
-        <hr>
-
-        <p class="copyright">
-
-            © 2026 Bookora. All Rights Reserved.
-
-        </p>
-
+        <p class="copyright">© <span class="year">2026</span> Bookora. All rights reserved. Book covers courtesy of Open Library.</p>
     </footer>
 
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<rect width="400" height="600" fill="#FFE8D6"/>
+<rect x="0" y="0" width="22" height="600" fill="#6B705C" opacity=".18"/>
+<rect x="40" y="40" width="320" height="520" fill="none" stroke="#6B705C" stroke-width="2" opacity=".5"/>
+<circle cx="200" cy="420" r="46" fill="none" stroke="#6B705C" stroke-width="3" opacity=".6"/>
+<path d="M175 420 L200 395 L225 420 L200 445 Z" fill="#6B705C" opacity=".6"/>
+<text x="200" y="176" text-anchor="middle" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#6B705C">To Kill a</text><text x="200" y="224" text-anchor="middle" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#6B705C">Mockingbird</text>
+<line x1="140" y1="262" x2="260" y2="262" stroke="#6B705C" stroke-width="2"/>
+<text x="200" y="520" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="22" letter-spacing="2" fill="#6B705C">HARPER LEE</text>
+</svg>
