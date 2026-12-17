@@ -2,6 +2,8 @@
 
 > **Curated books for curious minds.**
 
+🔗 **Live site:** https://hansikareddycheguri-ship-it.github.io/bookora/
+
 Bookora is a modern, responsive online bookstore built using **HTML5**, **CSS3**, and **JavaScript**. It allows users to discover books across multiple genres, search and filter collections, save favorite books, manage a shopping cart using localStorage, and enjoy a clean, intuitive browsing experience.
 
 This project is being built following a structured project-based development approach inspired by industry practices, focusing on clean architecture, responsive design, accessibility, performance, and maintainable code.
@@ -99,7 +101,7 @@ This project focuses on learning and implementing:
 
 ## 🚀 Running Locally
 
-The pages use JavaScript to render books, so open them through a local server rather than double-clicking the HTML file:
+To work on the site on your own computer: the pages use JavaScript to render books, so open them through a local server rather than double-clicking the HTML file:
 
 ```bash
 python -m http.server 5500
